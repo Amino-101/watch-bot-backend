@@ -1,0 +1,107 @@
+{
+  "organization": {
+    "name": "Northwind Tasks",
+    "company": "Northwind Tasks",
+    "website": "https://example.com",
+    "market": "Project management and team collaboration software",
+    "offering": "## Northwind Tasks (fictional demo company)\n\n**Boards**: kanban, list and timeline views on the same tasks.\n\n**Automations**: no code rules that move, assign and notify.\n\n**Insights**: workload and cycle time dashboards for team leads.\n\nPriced per seat with a free tier for teams up to 10.",
+    "strengths": [
+      "Fast setup: a working board in under five minutes",
+      "Built in time tracking, no add on required",
+      "Simple per seat pricing with a generous free tier",
+      "Offline first mobile apps"
+    ],
+    "segments": [
+      "Startups",
+      "Agencies",
+      "Product and engineering teams",
+      "Operations teams"
+    ],
+    "themes": [
+      "AI features inside task management",
+      "Pricing and packaging changes",
+      "New integrations",
+      "Customer case studies in our segments"
+    ],
+    "our_terms": [
+      "Northwind Tasks",
+      "Northwind"
+    ],
+    "playbook": [
+      {
+        "claim": "Asana is the enterprise standard",
+        "response": "Teams under 200 people get value faster with us: a working board in five minutes, no admin consultant needed."
+      },
+      {
+        "claim": "Linear is faster",
+        "response": "Linear is built for engineering. We cover product, ops and agency work in one place, with time tracking included."
+      },
+      {
+        "claim": "ClickUp does everything",
+        "response": "More features means more setup. We win on clarity and price per seat."
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "name": "Asana",
+      "segment": "Enterprise software & SaaS",
+      "website": "https://asana.com",
+      "description": "Work management platform for cross functional teams.",
+      "watch_notes": "AI teammates, enterprise packaging.",
+      "priority": 1,
+      "sources": [
+        {
+          "label": "Resources and blog",
+          "url": "https://asana.com/resources",
+          "kind": "auto"
+        }
+      ]
+    },
+    {
+      "name": "Linear",
+      "segment": "Enterprise software & SaaS",
+      "website": "https://linear.app",
+      "description": "Issue tracking and planning for product teams.",
+      "watch_notes": "Changelog cadence, moves beyond engineering.",
+      "priority": 1,
+      "sources": [
+        {
+          "label": "Changelog",
+          "url": "https://linear.app/changelog",
+          "kind": "auto"
+        }
+      ]
+    },
+    {
+      "name": "monday.com",
+      "segment": "Enterprise software & SaaS",
+      "website": "https://monday.com",
+      "description": "Work OS with boards, CRM and dev products.",
+      "watch_notes": "Product launches and pricing.",
+      "priority": 2,
+      "sources": [
+        {
+          "label": "Blog",
+          "url": "https://monday.com/blog",
+          "kind": "auto"
+        }
+      ]
+    },
+    {
+      "name": "ClickUp",
+      "segment": "Enterprise software & SaaS",
+      "website": "https://clickup.com",
+      "description": "All in one productivity platform.",
+      "watch_notes": "AI features and bundling.",
+      "priority": 2,
+      "sources": [
+        {
+          "label": "Blog",
+          "url": "https://clickup.com/blog",
+          "kind": "auto"
+        }
+      ]
+    }
+  ]
+}

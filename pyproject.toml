@@ -1,0 +1,43 @@
+[project]
+name = "watchbot-backend"
+version = "0.3.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 160
+target-version = "py311"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "BLE", "RUF"]
+ignore = [
+    "E501",    # long lines are allowed (wide, readable statements); the formatter is not enforced
+    "B008",    # FastAPI's Depends() in defaults is the intended pattern
+    "B904",    # raising HTTPException inside except is deliberate (the cause is not for clients)
+    "RUF001",  # en dashes and curly quotes in user-facing text are intended
+    "RUF002",
+    "RUF003",
+    "S311",    # random is not used for security
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.11"
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+no_implicit_optional = true
+exclude = ["alembic/versions", "tests"]
+
+# BeautifulSoup's stubs type every find() result as a union of node kinds; the scraper checks
+# what it gets at runtime, so these codes only produce noise there.
+[[tool.mypy.overrides]]
+module = ["app.scraper.*"]
+disable_error_code = ["index", "union-attr", "attr-defined", "arg-type", "type-var", "return-value"]

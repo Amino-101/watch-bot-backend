@@ -1,0 +1,52 @@
+# The whole stack on Postgres: database, API, a separate run worker, and the UI (from ../frontend).
+#   cp .env.example .env   # set ENCRYPTION_KEY
+#   docker compose up --build        -> http://localhost:8080
+# Only the database:  docker compose up db   (then DATABASE_URL=postgresql+asyncpg://watchbot:watchbot@localhost:5432/watchbot)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: watchbot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-watchbot}
+      POSTGRES_DB: watchbot
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U watchbot"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://watchbot:${POSTGRES_PASSWORD:-watchbot}@db:5432/watchbot
+      RUN_WORKER_IN_API: "false"
+      CORS_ORIGINS: '["http://localhost:8080"]'
+      # The image runs with ENVIRONMENT=prod, which always marks the session cookie Secure. Browsers
+      # accept Secure cookies on http://localhost; any other host must be served over HTTPS.
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    build: .
+    env_file: .env
+    command: ["python", "-m", "app.worker"]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://watchbot:${POSTGRES_PASSWORD:-watchbot}@db:5432/watchbot
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build: ../frontend
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
