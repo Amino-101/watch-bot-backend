@@ -23,11 +23,12 @@ Tell WatchBot who you are and who you compete with. It reads their blogs, newsro
 
 Try it instantly: a fresh install loads a demo company (Northwind Tasks, fictional) with four real competitors and their public sources.
 
-| Part | Stack |
-|---|---|
-| `backend/` | FastAPI, async SQLAlchemy 2, Pydantic v2, httpx, feedparser, BeautifulSoup, Alembic, SQLite |
-| `frontend/` | Angular 19 (standalone components, signals), Tailwind CSS v4, PrimeIcons |
-| `backend/examples/starter.json` | The demo organization: a fictional company and four competitors with their sources |
+| Part | Repo | Stack |
+|---|---|---|
+| Backend (this repo) | [watch-bot-backend](https://github.com/Amino-101/watch-bot-backend) | FastAPI, async SQLAlchemy 2, Pydantic v2, httpx, feedparser, BeautifulSoup, Alembic, SQLite or PostgreSQL |
+| Frontend | [watch-bot-frontend](https://github.com/Amino-101/watch-bot-frontend) | Angular 19 (standalone components, signals), Tailwind CSS v4, PrimeIcons |
+
+Clone both side by side, e.g. `WatchBot/backend` and `WatchBot/frontend`; the commands below assume that layout. `examples/starter.json` holds the demo organization: a fictional company and four competitors with their sources.
 
 Ports: API **8010**, UI **4210**. RankBot keeps 8000/4200.
 
